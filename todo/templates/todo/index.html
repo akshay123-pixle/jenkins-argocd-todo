@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Todo App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    form { display: inline; }
+    .add { display: flex; gap: 8px; }
+    .add input { flex: 1; padding: 8px; }
+    button { padding: 6px 12px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+    li span { flex: 1; }
+    .done { text-decoration: line-through; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>My Todo App</h1>
+
+  <form class="add" method="post" action="{% url 'add' %}">
+    {% csrf_token %}
+    <input name="title" placeholder="What needs doing?" maxlength="200" required>
+    <button>Add</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+    <li>
+      <span class="{% if task.done %}done{% endif %}">{{ task.title }}</span>
+      <form method="post" action="{% url 'toggle' task.id %}">
+        {% csrf_token %}<button>{% if task.done %}Undo{% else %}Done{% endif %}</button>
+      </form>
+      <form method="post" action="{% url 'delete' task.id %}">
+        {% csrf_token %}<button>Delete</button>
+      </form>
+    </li>
+    {% empty %}
+    <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
