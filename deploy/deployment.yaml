@@ -15,6 +15,6 @@ spec:
       containers:
         - name: todo-app
           # Jenkins rewrites the next line on every build
-          image: todo-app:v0
+          image: randomstring123/todo-app:v1
           ports:
             - containerPort: 8000
